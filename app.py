@@ -21,7 +21,17 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib
-matplotlib.rcParams["font.sans-serif"] = ["SimHei", "Microsoft YaHei"]
+import platform
+
+# ============================================================
+# 跨平台中文字体设置
+# ============================================================
+if platform.system() == "Windows":
+    # Windows: 使用系统自带中文字体
+    matplotlib.rcParams["font.sans-serif"] = ["SimHei", "Microsoft YaHei", "WenQuanYi Zen Hei"]
+else:
+    # Linux (Streamlit Cloud): 使用 packages.txt 安装的 WenQuanYi Zen Hei
+    matplotlib.rcParams["font.sans-serif"] = ["WenQuanYi Zen Hei", "SimHei", "Microsoft YaHei"]
 matplotlib.rcParams["axes.unicode_minus"] = False
 
 import streamlit as st
@@ -39,7 +49,7 @@ from models import predict_strength, get_feature_importance, load_model
 # ============================================================
 st.set_page_config(
     page_title="混凝土强度预测系统",
-    page_icon="concrete",
+    page_icon="🏗️",
     layout="wide",
     initial_sidebar_state="expanded"
 )

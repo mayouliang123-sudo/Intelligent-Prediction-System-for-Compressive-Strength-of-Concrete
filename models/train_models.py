@@ -27,9 +27,11 @@ except ImportError:
 
 # 解决Windows中文用户名路径导致joblib编码错误的问题
 # 将joblib临时目录重定向到不含中文的路径
-_temp_dir = os.path.join(tempfile.gettempdir(), "joblib_concrete")
-os.makedirs(_temp_dir, exist_ok=True)
-os.environ["JOBLIB_TEMP_FOLDER"] = _temp_dir
+import platform as _platform
+if _platform.system() == "Windows":
+    _temp_dir = os.path.join(tempfile.gettempdir(), "joblib_concrete")
+    os.makedirs(_temp_dir, exist_ok=True)
+    os.environ["JOBLIB_TEMP_FOLDER"] = _temp_dir
 
 # 添加项目根目录到路径
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
